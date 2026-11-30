@@ -1,4 +1,4 @@
-# CLZ CP1–CP3 報告總結
+# CLZ CP1–CP4 報告總結
 
 本專題實作 RISC-V 的 CLZ（Count Leading Zeros，計算前導零）功能。
 輸入為 32-bit `uint32_t` 位元向量，輸出為從最高位開始連續的零數量；
@@ -117,6 +117,7 @@ python spec/clz_encoding.py
 | [`CP1.md`](./CP1.md) | **CP1**：C baseline、演算法設計與測試結果 |
 | [`CP2.md`](./CP2.md) | **CP2**：RV32IM 組合語言實作與指令統計 |
 | [`CP3.md`](./CP3.md) | **CP3**：自訂指令規格、測試案例與結果整理 |
+| [`CP4.md`](./CP4.md) | **CP4**：CLZ datapath 路徑與控制訊號分析 |
 | [`figures/README.md`](./figures/README.md) | CP1 測試輸出與補充資料 |
 
 ## 目前進度
@@ -124,3 +125,4 @@ python spec/clz_encoding.py
 - CP1：已完成，包含 C baseline、10 組測試向量與預期輸出。
 - CP2：已完成，包含 RV32IM 組合語言與靜態/動態指令統計。
 - CP3：已完成，包含 CLZ 編碼、邊界測試與結果整理。
+- CP4：已完成，包含 CLZ datapath 路徑圖與控制訊號分析。

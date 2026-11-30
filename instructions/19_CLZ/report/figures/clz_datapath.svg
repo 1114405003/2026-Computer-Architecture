@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title description">
+  <title id="title">CLZ single-cycle RISC-V datapath</title>
+  <desc id="description">Instruction fetch and decode, register file rs1 input, ALU with CLZ operation, write-back to rd, and sequential PC plus four path. Control signals are shown in orange.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <marker id="control-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#c2410c"/>
+    </marker>
+    <style>
+      .block { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 10; }
+      .control { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; rx: 10; }
+      .label { font: 16px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .small { font: 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .data { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .ctrl { fill: none; stroke: #c2410c; stroke-width: 2; marker-end: url(#control-arrow); }
+      .unused { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="20" y="20" width="1060" height="550" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="550" y="48" class="label" font-weight="700">CLZ Custom Instruction Datapath (single-cycle)</text>
+
+  <rect class="block" x="55" y="90" width="120" height="62"/>
+  <text class="label" x="115" y="127">PC</text>
+
+  <rect class="block" x="235" y="80" width="175" height="82"/>
+  <text class="label" x="322" y="115">Instruction</text>
+  <text class="label" x="322" y="138">Memory</text>
+
+  <rect class="block" x="475" y="80" width="175" height="82"/>
+  <text class="label" x="562" y="115">Instruction</text>
+  <text class="label" x="562" y="138">Decode</text>
+
+  <rect class="control" x="475" y="195" width="175" height="66"/>
+  <text class="label" x="562" y="224">Control Unit</text>
+  <text class="small" x="562" y="246" text-anchor="middle">opcode / funct3 / funct7</text>
+
+  <rect class="block" x="455" y="315" width="190" height="108"/>
+  <text class="label" x="550" y="355">Register File</text>
+  <text class="small" x="550" y="380" text-anchor="middle">read rs1 · write rd</text>
+  <text class="small" x="550" y="402" text-anchor="middle">rs2 field is unused</text>
+
+  <rect class="block" x="735" y="322" width="165" height="92"/>
+  <text class="label" x="817" y="360">ALU</text>
+  <text class="label" x="817" y="386">CLZ operation</text>
+
+  <rect class="block" x="960" y="322" width="100" height="92"/>
+  <text class="label" x="1010" y="359">Write-back</text>
+  <text class="label" x="1010" y="383">MUX</text>
+
+  <rect class="block" x="235" y="455" width="145" height="62"/>
+  <text class="label" x="307" y="493">PC + 4</text>
+
+  <rect class="block" x="475" y="455" width="175" height="62"/>
+  <text class="label" x="562" y="493">Next-PC MUX</text>
+
+  <path class="data" d="M175 121 H235"/>
+  <text class="small" x="205" y="108" text-anchor="middle">address</text>
+  <path class="data" d="M410 121 H475"/>
+  <text class="small" x="442" y="107" text-anchor="middle">instruction</text>
+  <path class="data" d="M650 121 H680 V315 H645"/>
+  <text class="small" x="681" y="282" text-anchor="middle">rs1, rd</text>
+  <path class="data" d="M645 350 H735"/>
+  <text class="small" x="690" y="338" text-anchor="middle">rs1 value</text>
+  <path class="unused" d="M645 395 H700 V414 H735"/>
+  <text class="small" x="690" y="434" text-anchor="middle">rs2 ignored</text>
+  <path class="data" d="M900 368 H960"/>
+  <text class="small" x="930" y="354" text-anchor="middle">CLZ result</text>
+  <path class="data" d="M1010 414 V445 H550 V423"/>
+  <text class="small" x="790" y="462" text-anchor="middle">write data to rd</text>
+
+  <path class="data" d="M115 152 V486 H235"/>
+  <path class="data" d="M380 486 H475"/>
+  <path class="data" d="M475 486 H92 V152"/>
+  <text class="small" x="420" y="476" text-anchor="middle">sequential PC</text>
+
+  <path class="ctrl" d="M562 162 V195"/>
+  <path class="ctrl" d="M650 225 H700 V300 H817 V322"/>
+  <text class="small" x="740" y="291" text-anchor="middle" fill="#9a3412">ALUControl = CLZ</text>
+  <path class="ctrl" d="M650 235 H685 V300 H1010 V322"/>
+  <text class="small" x="935" y="288" text-anchor="middle" fill="#9a3412">ResultSrc = ALU</text>
+  <path class="ctrl" d="M475 246 H435 V315 H455"/>
+  <text class="small" x="433" y="286" text-anchor="end" fill="#9a3412">RegWrite</text>
+  <path class="ctrl" d="M475 255 H415 V455 H475"/>
+  <text class="small" x="405" y="441" text-anchor="end" fill="#9a3412">Branch = 0</text>
+</svg>
