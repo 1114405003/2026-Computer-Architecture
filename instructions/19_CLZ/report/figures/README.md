@@ -1,13 +1,13 @@
-# CP1 圖表與測試輸出
+# 報告圖表與測試輸出
 
-本資料夾保存 CP1 報告使用的補充材料。CLZ 是純位元運算的 C
-baseline，因此本次沒有額外產生效能圖或圖片檔；測試結果以可複製的
-純文字輸出呈現，避免手動轉錄造成誤差。
+本資料夾保存報告使用的圖表與補充材料。CP1 測試結果以可複製的純文字
+輸出呈現；CP4 datapath 圖以 SVG 保存，方便在 Markdown 與向量圖檢視器中查看。
 
 ## 資料索引
 
 | 資料 | 說明 |
 |---|---|
+| [`clz_datapath.svg`](./clz_datapath.svg) | CP4：CLZ 自訂指令單週期 datapath 與控制訊號 |
 | [`CP1.md`](../CP1.md) | C baseline 的演算法、測試設計與結果分析 |
 | [`test_vectors.txt`](../../instructions/19_CLZ/tests/test_vectors.txt) | 10 組輸入與預期 CLZ 值 |
 | [`expected_output.txt`](../../instructions/19_CLZ/tests/expected_output.txt) | 測試程式應產生的終端輸出 |
